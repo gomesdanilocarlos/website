@@ -267,7 +267,7 @@ main{padding-top:62px}
 .hero .hero-img{margin-left:auto;margin-right:auto}
 /* project images: centred and framed, each fits on screen */
 .project .proj-imgs figure,.project .proj-imgs>img,.project .proj-imgs>.ph{max-width:880px;margin:0 auto 48px;padding:0 28px;box-sizing:content-box}
-.project .proj-imgs figure img,.project .proj-imgs>img{width:100%;height:auto;max-height:78vh;object-fit:contain;display:block;margin:0 auto}
+.project .proj-imgs figure img,.project .proj-imgs>img,.project .proj-imgs>a>img{cursor:zoom-in;width:100%;height:auto;max-height:78vh;object-fit:contain;display:block;margin:0 auto}
 .project .proj-imgs figcaption{padding-left:0;padding-right:0;text-align:left}
 /* bottom of project page: back to Work on the left, next project on the right */
 .project .proj-foot{display:flex;justify-content:space-between;align-items:center;max-width:880px;margin:24px auto 0;padding:0 28px;box-sizing:content-box}
@@ -563,9 +563,16 @@ const projects = [
     id:"msc-bim", category:"academic",
     thumb:"images/msc-bim/thumb.jpg",
     images:[
-      {src:"images/msc-bim/model-axonometric.jpg", alt:"Four-storey house, exploded level axonometric and isometric view of the Revit model in its street context",
-       caption:"Exploded level axonometric and model in context",
-       credit:"Design: drawing pack by S. Abrishami. Model, families and documentation: Danilo Gomes."}
+      {src:"images/msc-bim/model-axonometric.jpg", alt:"Four-storey house, exploded level axonometric and Revit model in its street context",
+       caption:"Exploded level axonometric and model in context", credit:"Design: drawing pack by S. Abrishami. Model, families and documentation: Danilo Gomes."},
+      {src:"images/msc-bim/sheet-0101-ground-floor-plans.png", alt:"A1 sheet BIMP-DGA-ZZ-ZZ-DR-A-0101, foundation and ground floor plans",
+       caption:"Foundation and ground floor plans, sheet 0101"},
+      {src:"images/msc-bim/sheet-0201-elevations.png", alt:"A1 sheet BIMP-DGA-ZZ-ZZ-DR-A-0201, north, south, east and west elevations",
+       caption:"Elevations, sheet 0201"},
+      {src:"images/msc-bim/sheet-0301-sections.png", alt:"A1 sheet BIMP-DGA-ZZ-ZZ-DR-A-0301, sections",
+       caption:"Sections, sheet 0301"},
+      {src:"images/msc-bim/sheet-0501-details-schedules.png", alt:"A1 sheet BIMP-DGA-ZZ-ZZ-DR-A-0501, details and live schedules",
+       caption:"Details and live schedules, sheet 0501"}
     ],
     title:"BIM Portfolio", location:"University of Portsmouth, UK",
     year:"2026", role:"MSc student", use:"MSc Building Information Management", area:"",
@@ -662,8 +669,8 @@ function imgBlock(list){
     const cap=(im.caption?`<span class="cap">${im.caption}</span>`:'')
              +(im.credit ?`<span class="cred">${im.credit}</span>`:'');
     return cap
-      ? `<figure><img src="${im.src}" alt="${im.alt}" loading="lazy"><figcaption>${cap}</figcaption></figure>`
-      : `<img src="${im.src}" alt="${im.alt}" loading="lazy">`;
+      ? `<figure><a href="${im.src}" target="_blank" rel="noopener" title="Open full size"><img src="${im.src}" alt="${im.alt}" loading="lazy"></a><figcaption>${cap}</figcaption></figure>`
+      : `<a href="${im.src}" target="_blank" rel="noopener" title="Open full size"><img src="${im.src}" alt="${im.alt}" loading="lazy"></a>`;
   }).join('')}</div>`;
 }
 function partBlock(pt){
