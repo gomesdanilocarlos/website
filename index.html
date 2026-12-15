@@ -575,7 +575,7 @@ const projects = [
        caption:"Details and live schedules, sheet 0501"}
     ],
     title:"BIM Portfolio", location:"University of Portsmouth, UK",
-    year:"2026", role:"MSc student", use:"MSc Building Information Management", area:"",
+    year:"2026", role:"MSc student", use:"MSc Building Information Management", area:"", grade:"High Distinction",
     lead:"Revit model and coordinated drawing set for a four-storey house with pool and roof garden, built from an issued drawing pack as part of the MSc in Building Information Management.",
     body:"Levels, grids and shared coordinates were set up before modelling. The model uses parametric and nested custom families with shared parameters, includes a design option for a proposed alternative, and produces an A1 sheet set with live schedules, numbered to ISO 19650-2. Gaps and inconsistencies in the drawing pack were resolved in the model and recorded in a modelling log."
   },
@@ -695,6 +695,7 @@ function renderProject(id){
         ${p.role?`<div><dt>Role</dt><dd>${p.role}</dd></div>`:''}
         ${p.use?`<div><dt>Use</dt><dd>${p.use}</dd></div>`:''}
         ${p.area?`<div><dt>Area</dt><dd>${p.area}</dd></div>`:''}
+        ${p.grade?`<div><dt>Grade</dt><dd>${p.grade}</dd></div>`:''}
       </dl>
       ${p.lead?`<p class="proj-lead">${p.lead}</p>`:''}
     </div>
