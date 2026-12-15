@@ -263,6 +263,13 @@ main{padding-top:62px}
 }
 :focus-visible{outline:2px solid #000;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* home image centred */
+.hero .hero-img{margin-left:auto;margin-right:auto}
+/* project images smaller, aligned with the text */
+.project .proj-imgs figure,.project .proj-imgs>img,.project .proj-imgs>.ph{max-width:780px;margin-left:28px;margin-right:28px}
+.project .proj-imgs figure img{width:100%}
+.project .proj-imgs figcaption{padding-left:0;padding-right:0}
+@media(max-width:640px){.project .proj-imgs figure,.project .proj-imgs>img,.project .proj-imgs>.ph{margin-left:16px;margin-right:16px}}
 </style>
 </head>
 <body>
