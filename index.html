@@ -263,6 +263,12 @@ main{padding-top:62px}
 }
 :focus-visible{outline:2px solid #000;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* About page as a centred column, like the project pages */
+.info{max-width:700px;margin-left:auto;margin-right:auto;box-sizing:content-box}
+.info-statement{max-width:none}
+/* About text justified */
+.info-statement,.info-row dd p,.info-row dd{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.info-row .tags-inline,.info-row .cred-list,.info-row dd p.tags-inline{text-align:left}
 /* home image centred and larger */
 .hero .hero-img{margin-left:auto;margin-right:auto;width:min(100%,1000px)!important}
 /* project images: centred and framed, each fits on screen */
