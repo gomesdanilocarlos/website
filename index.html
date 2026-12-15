@@ -269,6 +269,12 @@ main{padding-top:62px}
 .project .proj-imgs figure,.project .proj-imgs>img,.project .proj-imgs>.ph{max-width:880px;margin:0 auto 48px;padding:0 28px;box-sizing:content-box}
 .project .proj-imgs figure img,.project .proj-imgs>img{width:100%;height:auto;max-height:78vh;object-fit:contain;display:block;margin:0 auto}
 .project .proj-imgs figcaption{padding-left:0;padding-right:0;text-align:left}
+/* bottom of project page: back to Work on the left, next project on the right */
+.project .proj-foot{display:flex;justify-content:space-between;align-items:center;max-width:880px;margin:24px auto 0;padding:0 28px;box-sizing:content-box}
+.project .proj-foot .back{padding:18px 0}
+.project .proj-foot .next{font-size:16px;color:#000;padding:18px 0}
+.project .proj-foot .next:hover{text-decoration:underline;text-underline-offset:2px}
+@media(max-width:640px){.project .proj-foot{padding:0 16px}}
 /* project text centred to match the images */
 .project .proj-header,.project .proj-body,.project .proj-part{max-width:880px;margin-left:auto;margin-right:auto;text-align:left;box-sizing:content-box}
 .project .proj-lead{margin-left:0;margin-right:0}
@@ -673,7 +679,12 @@ function renderProject(id){
     ${p.parts
       ? p.parts.map(partBlock).join('')
       : imgBlock(p.images)+(p.body?`<p class="proj-body">${p.body}</p>`:'')}
-    <button class="back" onclick="go('work')">&larr; Work</button>
+    <nav class="proj-foot">
+      <button class="back" onclick="go('work')">&larr; Work</button>
+      ${(()=>{const list=[...projects].sort((a,b)=>order.indexOf(a.category)-order.indexOf(b.category));
+        const n=list[(list.findIndex(x=>x.id===p.id)+1)%list.length];
+        return `<a class="next" href="#project/${n.id}">${n.title} &rarr;</a>`;})()}
+    </nav>
   `;
   window.scrollTo(0,0);
 }
