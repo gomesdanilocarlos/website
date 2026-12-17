@@ -509,6 +509,7 @@ const projects = [
        caption:"Kitchen"}
     ],
     title:"Casa Jardim Amazônia", location:"Barra do Garças, Brazil",
+    tools:"Vectorworks · Twinmotion · Genspark AI (render enhancement)",
     year:"2023", role:"Architect", use:"Single-family residential", area:"130 m²",
     lead:"A 130 m² single-storey house for a retired client, designed around accessibility, security, and a seamless connection to the garden, within a strict construction budget of R$ 800,000.",
     body:"The architectural response adopts a courtyard house typology. The L-shaped layout embraces a private rear garden, ensuring that both en-suite bedrooms and the open-plan living area enjoy direct views and access to the green space, whilst maintaining complete privacy from the street. The design prioritises passive thermal comfort, critical for the hot Cerrado climate. Large openings facilitate cross-ventilation and generous roof overhangs shade the facades from direct sunlight. The outcome is a minimalist, highly functional house tailored to the client's lifestyle."
@@ -698,6 +699,7 @@ function renderProject(id){
         ${p.use?`<div><dt>Use</dt><dd>${p.use}</dd></div>`:''}
         ${p.area?`<div><dt>Area</dt><dd>${p.area}</dd></div>`:''}
         ${p.grade?`<div><dt>Grade</dt><dd>${p.grade}</dd></div>`:''}
+        ${p.tools?`<div><dt>Tools</dt><dd>${p.tools}</dd></div>`:''}
       </dl>
       ${p.lead?`<p class="proj-lead">${p.lead}</p>`:''}
     </div>
