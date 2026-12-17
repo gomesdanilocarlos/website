@@ -264,6 +264,11 @@ main{padding-top:62px}
 }
 :focus-visible{outline:2px solid #000;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* click an image to enlarge it; click again to close */
+.lightbox{position:fixed;inset:0;z-index:1000;background:#fff;display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:24px;box-sizing:border-box}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+body.lb-open{overflow:hidden}
 /* About page as a centred column, like the project pages */
 .info{max-width:700px;margin-left:auto;margin-right:auto;box-sizing:content-box}
 .info-statement{max-width:none}
@@ -679,8 +684,8 @@ function imgBlock(list){
     const cap=(im.caption?`<span class="cap">${im.caption}</span>`:'')
              +(im.credit ?`<span class="cred">${im.credit}</span>`:'');
     return cap
-      ? `<figure><a href="${im.src}" target="_blank" rel="noopener" title="Open full size"><img src="${im.src}" alt="${im.alt}" loading="lazy"></a><figcaption>${cap}</figcaption></figure>`
-      : `<a href="${im.src}" target="_blank" rel="noopener" title="Open full size"><img src="${im.src}" alt="${im.alt}" loading="lazy"></a>`;
+      ? `<figure><a href="${im.src}" target="_blank" rel="noopener" title="Click to enlarge"><img src="${im.src}" alt="${im.alt}" loading="lazy"></a><figcaption>${cap}</figcaption></figure>`
+      : `<a href="${im.src}" target="_blank" rel="noopener" title="Click to enlarge"><img src="${im.src}" alt="${im.alt}" loading="lazy"></a>`;
   }).join('')}</div>`;
 }
 function partBlock(pt){
@@ -758,4 +763,23 @@ window.addEventListener('load',route);
 </script>
 
 
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""></div>
+<script>
+(function(){
+  const lb=document.getElementById('lightbox'), lbImg=lb.querySelector('img');
+  function close(){lb.classList.remove('open');document.body.classList.remove('lb-open');lbImg.removeAttribute('src');}
+  document.addEventListener('click',function(e){
+    const a=e.target.closest('.proj-imgs a');
+    if(!a) return;
+    e.preventDefault(); e.stopPropagation();
+    const img=a.querySelector('img');
+    lbImg.src=a.getAttribute('href'); lbImg.alt=img?img.alt:'';
+    lb.classList.add('open'); document.body.classList.add('lb-open');
+  },true);
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close();});
+  window.addEventListener('hashchange',close);
+})();
+</script>
 </body></html>
