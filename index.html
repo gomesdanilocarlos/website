@@ -186,6 +186,7 @@ main{padding-top:62px}
 .project .proj-facts dt{font-style:italic;display:inline}
 .project .proj-facts dd{display:inline;margin-left:4px}
 .project .proj-facts div{margin-bottom:2px}
+.project .proj-lead-2{margin-top:14px}
 .project .proj-lead{
   font-size:16px;line-height:1.6;max-width:65ch;margin-bottom:0;
 }
@@ -695,9 +696,9 @@ function partBlock(pt){
       ${pt.use?`<p class="proj-part-sub">${pt.use}</p>`:''}
       ${pt.status?`<p class="proj-part-status"><em>Status</em> ${pt.status}</p>`:''}
       ${pt.lead?`<p class="proj-lead">${pt.lead}</p>`:''}
+      ${pt.body?`<p class="proj-lead proj-lead-2">${pt.body}</p>`:''}
     </div>
-    ${imgBlock(pt.images)}
-    ${pt.body?`<p class="proj-body">${pt.body}</p>`:''}`;
+    ${imgBlock(pt.images)}`;
 }
 function renderProject(id){
   const p=projects.find(x=>x.id===id);
@@ -716,10 +717,11 @@ function renderProject(id){
         ${p.tools?`<div><dt>Tools</dt><dd>${p.tools}</dd></div>`:''}
       </dl>
       ${p.lead?`<p class="proj-lead">${p.lead}</p>`:''}
+      ${(!p.parts&&p.body)?`<p class="proj-lead proj-lead-2">${p.body}</p>`:''}
     </div>
     ${p.parts
       ? p.parts.map(partBlock).join('')
-      : imgBlock(p.images)+(p.body?`<p class="proj-body">${p.body}</p>`:'')}
+      : imgBlock(p.images)}
     <nav class="proj-foot">
       <button class="back" onclick="go('work')">&larr; Work</button>
       ${(()=>{const list=[...projects];
