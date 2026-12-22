@@ -285,6 +285,7 @@ body.lb-open{overflow:hidden}
 /* project images: centred and framed, each fits on screen */
 .project .proj-imgs figure,.project .proj-imgs>img,.project .proj-imgs>.ph{max-width:880px;margin:0 auto 48px;padding:0 28px;box-sizing:content-box}
 .project .proj-imgs figure img,.project .proj-imgs>img,.project .proj-imgs>a>img{cursor:zoom-in;width:100%;height:auto;max-height:78vh;object-fit:contain;display:block;margin:0 auto}
+.project .proj-imgs figure.tall img{max-height:125vh}
 .project .proj-imgs figcaption{padding-left:0;padding-right:0;text-align:left}
 /* bottom of project page: back to Work on the left, next project on the right */
 .project .proj-foot{display:flex;justify-content:space-between;align-items:center;max-width:880px;margin:24px auto 0;padding:0 28px;box-sizing:content-box}
@@ -557,7 +558,7 @@ const projects = [
     thumb:"images/work-experience/thumb.png",
     title:"Work Experience", location:"London, UK",
     year:"2019–2021", role:"Architectural Assistant",
-    lead:"Here are some examples of my experience: my current freelance work as a CAD Technician at ANDS Architecture, two projects at Satellite Architects, Abacus Belsize Primary School and the Quaker Meeting House, and mixed work from various collaborative projects at the construction company Amirilan Management.",
+    lead:"Here are some examples of my experience: my current freelance work as a CAD Technician at ANDS Architecture, two projects at Satellite Architects, the Quaker Meeting House and Abacus Belsize Primary School, and mixed work from various collaborative projects at the construction company Amirilan Management.",
     parts:[
       {
         title:"ANDS Architecture",
@@ -567,6 +568,26 @@ const projects = [
           {src:"images/work-experience/ands-services-plan.png", alt:"ANDS Architecture: ground floor plan with electrical and services layout",
            caption:"Ground floor plan: electrical and services layout"}
         ]
+      },
+      {
+        title:"Satellite Architects: Quaker Meeting House", status:"Built",
+        use:"Community building, RIBA Stage 4, West London, 2020",
+        lead:"A community meeting house on Bradmore Park Road, taken through technical design. The meeting room is a curved, timber lined volume lit from a clerestory above, with joinery running continuously around its perimeter.",
+        images:[
+          {src:"images/work-experience/quaker-exterior.jpg", alt:"Quaker Meeting House, completed building seen from the garden",
+           caption:"Completed building, seen from the garden"},
+          {src:"images/work-experience/quaker-meeting-room.jpg", alt:"Quaker Meeting House, completed meeting room with clerestory and oak ply lining",
+           caption:"Completed meeting room"},
+          {src:"images/work-experience/quaker-elevations.png", alt:"Quaker Meeting House kitchen: plan and elevations",
+           caption:"Kitchen: plan and elevations"},
+          {src:"images/work-experience/quaker-site-plan-hq.png", alt:"Quaker Meeting House site plan, Bradmore Park Road",
+           caption:"Site plan"},
+          {src:"images/work-experience/quaker-section-v2.png", alt:"Quaker Meeting House section through the reception area and meeting room",
+           caption:"Section through the reception area and meeting room"},
+          {src:"images/work-experience/quaker-wall-section-v3.png", alt:"Quaker Meeting House, detail section through the external wall of the main hall",
+           caption:"Detail section through the external wall of the main hall", tall:true}
+        ],
+        body:"Work covered the general arrangement, the joinery details, and the internal elevations, including the continuous oak ply lining slotted to let ventilation grills sit behind it. The site plan set out paving, drainage and new tree planting to the boundary."
       },
       {
         title:"Satellite Architects: Abacus Belsize Primary School", status:"Planning refused",
@@ -583,22 +604,6 @@ const projects = [
            caption:"Ramp detail, section through the existing buttress"}
         ],
         body:"Coordinated the Furniture, Fittings and Equipment packages, designed compliant ramp access systems, and produced detailed Reflected Ceiling Plans. The planning application was refused by the local authority, but the technical packages resolved the accessibility and historical preservation requirements the site demanded."
-      },
-      {
-        title:"Satellite Architects: Quaker Meeting House", status:"Built",
-        use:"Community building, RIBA Stage 4, West London, 2020",
-        lead:"A community meeting house on Bradmore Park Road, taken through technical design. The meeting room is a curved, timber lined volume lit from a clerestory above, with joinery running continuously around its perimeter.",
-        images:[
-          {src:"images/work-experience/quaker-elevations.png", alt:"Quaker Meeting House kitchen: plan and elevations",
-           caption:"Kitchen: plan and elevations"},
-          {src:"images/work-experience/quaker-site-plan-hq.png", alt:"Quaker Meeting House site plan, Bradmore Park Road",
-           caption:"Site plan"},
-          {src:"images/work-experience/quaker-section.png", alt:"Quaker Meeting House section through the reception area and meeting room",
-           caption:"Section through the reception area and meeting room"},
-          {src:"images/work-experience/quaker-wall-section-v2.png", alt:"Quaker Meeting House, detail section through the external wall of the main hall",
-           caption:"Detail section through the external wall of the main hall"}
-        ],
-        body:"Work covered the general arrangement, the joinery details, and the internal elevations, including the continuous oak ply lining slotted to let ventilation grills sit behind it. The site plan set out paving, drainage and new tree planting to the boundary."
       },
       {
         title:"Amirilan Management", status:"Built",
@@ -695,7 +700,7 @@ function imgBlock(list){
     const cap=(im.caption?`<span class="cap">${im.caption}</span>`:'')
              +(im.credit ?`<span class="cred">${im.credit}</span>`:'');
     return cap
-      ? `<figure><a href="${im.src}" target="_blank" rel="noopener" title="Click to enlarge"><img src="${im.src}" alt="${im.alt}" loading="lazy"></a><figcaption>${cap}</figcaption></figure>`
+      ? `<figure${im.tall?' class="tall"':''}><a href="${im.src}" target="_blank" rel="noopener" title="Click to enlarge"><img src="${im.src}" alt="${im.alt}" loading="lazy"></a><figcaption>${cap}</figcaption></figure>`
       : `<a href="${im.src}" target="_blank" rel="noopener" title="Click to enlarge"><img src="${im.src}" alt="${im.alt}" loading="lazy"></a>`;
   }).join('')}</div>`;
 }
