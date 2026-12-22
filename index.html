@@ -285,6 +285,10 @@ body.lb-open{overflow:hidden}
 /* project images: centred and framed, each fits on screen */
 .project .proj-imgs figure,.project .proj-imgs>img,.project .proj-imgs>.ph{max-width:880px;margin:0 auto 48px;padding:0 28px;box-sizing:content-box}
 .project .proj-imgs figure img,.project .proj-imgs>img,.project .proj-imgs>a>img{cursor:zoom-in;width:100%;height:auto;max-height:78vh;object-fit:contain;display:block;margin:0 auto}
+.project .proj-imgs .pair{display:flex;gap:16px;max-width:880px;margin:0 auto 48px;padding:0 28px;box-sizing:content-box}
+.project .proj-imgs .pair figure{margin:0;padding:0;max-width:none;min-width:0}
+.project .proj-imgs .pair figure img{max-height:none}
+@media(max-width:700px){.project .proj-imgs .pair{flex-direction:column}}
 .project .proj-imgs figure.tall img{max-height:125vh}
 .project .proj-imgs figcaption{padding-left:0;padding-right:0;text-align:left}
 /* bottom of project page: back to Work on the left, next project on the right */
@@ -574,10 +578,12 @@ const projects = [
         use:"Community building, RIBA Stage 4, West London, 2020",
         lead:"A community meeting house on Bradmore Park Road, taken through technical design. The meeting room is a curved, timber lined volume lit from a clerestory above, with joinery running continuously around its perimeter.",
         images:[
-          {src:"images/work-experience/quaker-exterior.jpg", alt:"Quaker Meeting House, completed building seen from the garden",
-           caption:"Completed building, seen from the garden"},
-          {src:"images/work-experience/quaker-meeting-room.jpg", alt:"Quaker Meeting House, completed meeting room with clerestory and oak ply lining",
-           caption:"Completed meeting room"},
+          {pair:[
+            {src:"images/work-experience/quaker-exterior.jpg", ar:1.498, alt:"Quaker Meeting House, completed building seen from the garden",
+             caption:"Completed building, seen from the garden"},
+            {src:"images/work-experience/quaker-meeting-room.jpg", ar:1.333, alt:"Quaker Meeting House, completed meeting room with clerestory and oak ply lining",
+             caption:"Completed meeting room"}
+          ]},
           {src:"images/work-experience/quaker-elevations.png", alt:"Quaker Meeting House kitchen: plan and elevations",
            caption:"Kitchen: plan and elevations"},
           {src:"images/work-experience/quaker-site-plan-hq.png", alt:"Quaker Meeting House site plan, Bradmore Park Road",
@@ -696,7 +702,13 @@ renderWork();
    A project either carries images and body directly, or a parts array when it
    holds more than one piece of work, as Kingston does. */
 function imgBlock(list){
+  const one=im=>{
+    const cap=(im.caption?`<span class="cap">${im.caption}</span>`:'')
+             +(im.credit ?`<span class="cred">${im.credit}</span>`:'');
+    return `<figure${im.ar?` style="flex:${im.ar} 1 0"`:''}><a href="${im.src}" target="_blank" rel="noopener" title="Click to enlarge"><img src="${im.src}" alt="${im.alt}" loading="lazy"></a><figcaption>${cap}</figcaption></figure>`;
+  };
   return `<div class="proj-imgs">${(list||[]).map(im=>{
+    if(im.pair) return `<div class="pair">${im.pair.map(one).join('')}</div>`;
     const cap=(im.caption?`<span class="cap">${im.caption}</span>`:'')
              +(im.credit ?`<span class="cred">${im.credit}</span>`:'');
     return cap
